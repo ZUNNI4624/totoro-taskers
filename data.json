@@ -1,0 +1,307 @@
+{
+  "cities": [
+    "Islamabad",
+    "Lahore",
+    "Karachi",
+    "Rawalpindi",
+    "Peshawar"
+  ],
+  "services": [
+    { "id": 1,  "name": "Electrician",      "category": "Electrical",        "icon": "fa-solid fa-bolt" },
+    { "id": 2,  "name": "Plumber",          "category": "Plumbing",          "icon": "fa-solid fa-faucet-drip" },
+    { "id": 3,  "name": "AC Technician",    "category": "HVAC",              "icon": "fa-regular fa-snowflake" },
+    { "id": 4,  "name": "Painter",          "category": "Home Improvement",  "icon": "fa-solid fa-paint-roller" },
+    { "id": 5,  "name": "House Cleaning",   "category": "Cleaning",          "icon": "fa-solid fa-broom" },
+    { "id": 6,  "name": "Carpenter",        "category": "Home Improvement",  "icon": "fa-solid fa-hammer" },
+    { "id": 7,  "name": "Gardener",         "category": "Gardening",         "icon": "fa-solid fa-seedling" },
+    { "id": 8,  "name": "Appliance Repair", "category": "Repairs",           "icon": "fa-solid fa-screwdriver-wrench" },
+    { "id": 9,  "name": "Pest Control",     "category": "Safety",            "icon": "fa-solid fa-bug" },
+    { "id": 10, "name": "Smart Home Setup", "category": "Smart Home",        "icon": "fa-solid fa-house-signal" },
+    { "id": 11, "name": "Water Tank Cleaning", "category": "Cleaning",       "icon": "fa-solid fa-water" },
+    { "id": 12, "name": "CCTV Installation", "category": "Security",         "icon": "fa-solid fa-video" },
+    { "id": 13, "name": "Solar Panel Service", "category": "Energy",         "icon": "fa-solid fa-solar-panel" },
+    { "id": 14, "name": "Deep Cleaning", "category": "Cleaning",             "icon": "fa-solid fa-soap" }
+  ],
+  "providers": [
+    {
+      "id": 1,
+      "name": "Totoro's Electric Co.",
+      "serviceId": 1,
+      "city": "Islamabad",
+      "rating": 4.9,
+      "available": true,
+      "experience": "8 years",
+      "bio": "Calm, gentle, and shockingly good at wiring. Serving H-12 and all sectors."
+    },
+    {
+      "id": 2,
+      "name": "Jiji's Plumbing Pals",
+      "serviceId": 2,
+      "city": "Lahore",
+      "rating": 4.7,
+      "available": true,
+      "experience": "5 years",
+      "bio": "Speedy delivery of leak-free pipelines across Lahore's bustling lanes."
+    },
+    {
+      "id": 3,
+      "name": "Calcifer Heating & Cool",
+      "serviceId": 3,
+      "city": "Karachi",
+      "rating": 5.0,
+      "available": true,
+      "experience": "12 years",
+      "bio": "A blazing passion for the perfect temperature. Karachi heat? No problem."
+    },
+    {
+      "id": 4,
+      "name": "Soot Sprite Cleaners",
+      "serviceId": 5,
+      "city": "Rawalpindi",
+      "rating": 4.5,
+      "available": true,
+      "experience": "6 years",
+      "bio": "They scatter in the light, but dust doesn't stand a chance in Pindi."
+    },
+    {
+      "id": 5,
+      "name": "Kodama Gardeners",
+      "serviceId": 7,
+      "city": "Islamabad",
+      "rating": 4.8,
+      "available": true,
+      "experience": "10 years",
+      "bio": "Silent workers, flourishing results. Islamabad's greenery is their canvas."
+    },
+    {
+      "id": 6,
+      "name": "No-Face Appliance Repairs",
+      "serviceId": 8,
+      "city": "Karachi",
+      "rating": 4.2,
+      "available": false,
+      "experience": "3 years",
+      "bio": "Quiet and mysterious – but always fixes the job. Currently on leave."
+    },
+    {
+      "id": 7,
+      "name": "Howl's Castle Painters",
+      "serviceId": 4,
+      "city": "Lahore",
+      "rating": 4.6,
+      "available": true,
+      "experience": "7 years",
+      "bio": "Every wall a masterpiece. Lahore's havelis painted with love and precision."
+    },
+    {
+      "id": 8,
+      "name": "Kiki's Delivery Fix",
+      "serviceId": 2,
+      "city": "Islamabad",
+      "rating": 4.4,
+      "available": true,
+      "experience": "4 years",
+      "bio": "Swift plumbing fixes across Islamabad's sectors. Reliable every time."
+    },
+    {
+      "id": 9,
+      "name": "Nausicaä's Pest Patrol",
+      "serviceId": 9,
+      "city": "Peshawar",
+      "rating": 4.9,
+      "available": true,
+      "experience": "9 years",
+      "bio": "Ethically removes unwanted guests from Peshawar homes. Speaks to bugs nicely."
+    },
+    {
+      "id": 10,
+      "name": "Pazu's Carpentry Shop",
+      "serviceId": 6,
+      "city": "Rawalpindi",
+      "rating": 4.7,
+      "available": true,
+      "experience": "11 years",
+      "bio": "Sky-high craftsmanship, grounded in solid Pindi wood. Furniture & fixtures."
+    },
+    {
+      "id": 11,
+      "name": "Sheeta's Smart Homes",
+      "serviceId": 10,
+      "city": "Islamabad",
+      "rating": 4.8,
+      "available": true,
+      "experience": "5 years",
+      "bio": "Smart automation for Islamabad homes. From lights to locks, all connected."
+    },
+    {
+      "id": 12,
+      "name": "Valley Electricians Guild",
+      "serviceId": 1,
+      "city": "Peshawar",
+      "rating": 4.5,
+      "available": true,
+      "experience": "15 years",
+      "bio": "Old-world knowledge, new-world safety. Trusted across KPK for 15 years."
+    },
+    {
+      "id": 13,
+      "name": "Bathhouse Appliance Masters",
+      "serviceId": 8,
+      "city": "Lahore",
+      "rating": 4.6,
+      "available": true,
+      "experience": "8 years",
+      "bio": "From geysers to washing machines – Lahore's most trusted repair team."
+    },
+    {
+      "id": 14,
+      "name": "Forest Sprite AC Service",
+      "serviceId": 3,
+      "city": "Rawalpindi",
+      "rating": 4.3,
+      "available": false,
+      "experience": "6 years",
+      "bio": "Cool as a Margalla breeze, but currently on spirit leave. Back soon!"
+    },
+    {
+      "id": 15,
+      "name": "Koriko Cleaning Collective",
+      "serviceId": 5,
+      "city": "Karachi",
+      "rating": 4.8,
+      "available": true,
+      "experience": "7 years",
+      "bio": "Spotless homes in Karachi's busy neighbourhoods. Deep clean specialists."
+    },
+    {
+      "id": 16,
+      "name": "Margalla Electric Works",
+      "serviceId": 1,
+      "city": "Rawalpindi",
+      "rating": 4.6,
+      "available": true,
+      "experience": "9 years",
+      "bio": "Powering Rawalpindi homes and offices with reliable electrical solutions."
+    },
+    {
+      "id": 17,
+      "name": "Lahore Leak Fixers",
+      "serviceId": 2,
+      "city": "Lahore",
+      "rating": 4.3,
+      "available": true,
+      "experience": "6 years",
+      "bio": "No pipe too stubborn, no leak too small. DHA and Gulberg specialists."
+    },
+    {
+      "id": 18,
+      "name": "Karachi Cool Breeze",
+      "serviceId": 3,
+      "city": "Karachi",
+      "rating": 4.7,
+      "available": true,
+      "experience": "10 years",
+      "bio": "Beat the Karachi heat with our fast AC installation and repair service."
+    },
+    {
+      "id": 19,
+      "name": "Peshawar Paint Masters",
+      "serviceId": 4,
+      "city": "Peshawar",
+      "rating": 4.5,
+      "available": true,
+      "experience": "8 years",
+      "bio": "Traditional Peshawar craftsmanship meets modern painting techniques."
+    },
+    {
+      "id": 20,
+      "name": "Islamabad Garden Care",
+      "serviceId": 7,
+      "city": "Islamabad",
+      "rating": 4.6,
+      "available": true,
+      "experience": "7 years",
+      "bio": "Keeping Islamabad's beautiful gardens lush through every season."
+    },
+    {
+      "id": 21,
+      "name": "Capital Tank Cleaners",
+      "serviceId": 11,
+      "city": "Islamabad",
+      "rating": 4.6,
+      "available": true,
+      "experience": "6 years",
+      "bio": "Professional water tank cleaning and disinfection for homes in Islamabad."
+    },
+    {
+      "id": 22,
+      "name": "Lahore Secure Vision",
+      "serviceId": 12,
+      "city": "Lahore",
+      "rating": 4.8,
+      "available": true,
+      "experience": "9 years",
+      "bio": "CCTV installation with complete wiring and remote monitoring setup."
+    },
+    {
+      "id": 23,
+      "name": "Karachi Solar Pros",
+      "serviceId": 13,
+      "city": "Karachi",
+      "rating": 4.7,
+      "available": true,
+      "experience": "8 years",
+      "bio": "Solar panel installation, maintenance, and performance tuning services."
+    },
+    {
+      "id": 24,
+      "name": "Pindi Deep Clean Crew",
+      "serviceId": 14,
+      "city": "Rawalpindi",
+      "rating": 4.5,
+      "available": true,
+      "experience": "7 years",
+      "bio": "Detailed floor, kitchen, and washroom deep cleaning for homes and offices."
+    },
+    {
+      "id": 25,
+      "name": "Peshawar Tank Hygiene",
+      "serviceId": 11,
+      "city": "Peshawar",
+      "rating": 4.4,
+      "available": true,
+      "experience": "5 years",
+      "bio": "Safe, reliable water tank cleaning across major Peshawar neighborhoods."
+    },
+    {
+      "id": 26,
+      "name": "Islamabad Camera Grid",
+      "serviceId": 12,
+      "city": "Islamabad",
+      "rating": 4.9,
+      "available": true,
+      "experience": "10 years",
+      "bio": "Home and office CCTV coverage planning, installation, and support."
+    },
+    {
+      "id": 27,
+      "name": "Lahore Solar Mechanics",
+      "serviceId": 13,
+      "city": "Lahore",
+      "rating": 4.6,
+      "available": true,
+      "experience": "7 years",
+      "bio": "Efficient rooftop solar setup and inverter troubleshooting service."
+    },
+    {
+      "id": 28,
+      "name": "Karachi Deep Fresh",
+      "serviceId": 14,
+      "city": "Karachi",
+      "rating": 4.7,
+      "available": true,
+      "experience": "6 years",
+      "bio": "Move-in and post-renovation deep cleaning with eco-friendly products."
+    }
+  ]
+}

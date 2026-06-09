@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Totoro Taskers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Atmospheric background layers -->
+  <div class="bg-overlay"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="totoro-icon" aria-hidden="true">
+          <span class="logo-mark"><i class="fa-solid fa-house"></i></span>
+          <span class="logo-leaf"><i class="fa-solid fa-leaf"></i></span>
+        </div>
+        <div class="header-text">
+          <h1>Totoro Taskers</h1>
+          <p class="header-subtitle">Reliable home services across major cities in Pakistan</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#providersHeading">Services</a>
+        <a href="#bookingHeading">Booking</a>
+        <a href="#bookingHistorySection">History</a>
+      </nav>
+      <div class="header-actions">
+        <button id="darkModeToggle" class="totoro-btn dark-toggle" aria-label="Toggle dark mode">
+          <i class="fa-regular fa-moon"></i> Dark
+        </button>
+        <a class="totoro-btn header-book-btn" href="#selectionHeading">
+          Book Now <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ===== MAIN APP ===== -->
+  <main>
+    <section class="hero-showcase" aria-label="Portal introduction">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-chip"><i class="fa-solid fa-shield-heart"></i> Trusted local professionals</span>
+          <h2>Book eco-friendly home services in minutes</h2>
+          <p>Select your city, choose a service, compare providers, and confirm your booking without any page reload.</p>
+          <div class="hero-actions">
+            <a class="hero-action primary" href="#selectionHeading"><i class="fa-solid fa-magnifying-glass"></i> Start booking</a>
+            <a class="hero-action secondary" href="#providersHeading"><i class="fa-regular fa-circle-play"></i> View providers</a>
+          </div>
+          <div class="hero-highlights">
+            <div><strong>5+</strong><span>Cities</span></div>
+            <div><strong>10+</strong><span>Services</span></div>
+            <div><strong>20+</strong><span>Providers</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-card hero-visual-top">
+            <span>Real-time booking</span>
+            <strong>Available helpers near you</strong>
+            <small>Compare rates, availability, and ratings instantly.</small>
+          </div>
+          <div class="hero-visual-card hero-visual-bottom">
+            <div class="visual-row">
+              <span class="visual-dot"></span>
+              <span>Safe service flow</span>
+            </div>
+            <div class="visual-row">
+              <span class="visual-dot alt"></span>
+              <span>Promise chain + async/await</span>
+            </div>
+            <div class="visual-row">
+              <span class="visual-dot soft"></span>
+              <span>No page reloads</span>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="stats-bar" aria-label="Service stats">
+      <div class="stat">
+        <div class="stat-num" id="statProviderCount">0</div>
+        <div class="stat-label">Providers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statAvgRating">0.0★</div>
+        <div class="stat-label">Average rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statCityCount">0</div>
+        <div class="stat-label">Cities covered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statAvailableCount">0</div>
+        <div class="stat-label">Available now</div>
+      </div>
+    </section>
+
+    <div class="app-container">
+
+      <!-- =========================================================
+           SECTION 1 – City / Service / Location / Customer Details
+           script.js populates dropdowns from data.json
+           ========================================================= -->
+      <section class="card selection-card" aria-labelledby="selectionHeading">
+        <div class="card-header">
+          <span class="card-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+          <h2 id="selectionHeading">Where &amp; What</h2>
+        </div>
+
+        <!-- City + Service -->
+        <div class="select-row">
+          <div class="form-group">
+            <label for="citySelect"><i class="fa-solid fa-city"></i> Choose your city</label>
+            <!-- script.js populates options from data.json -->
+            <select id="citySelect" class="totoro-select" aria-label="Select city">
+              <option value="">-- select city --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="serviceSelect"><i class="fa-solid fa-screwdriver-wrench"></i> Choose a service</label>
+            <!-- script.js populates options after city is chosen -->
+            <select id="serviceSelect" class="totoro-select" disabled aria-label="Select service">
+              <option value="">-- first choose a city --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Manual location — prefilled to H12, Islamabad -->
+        <div class="form-group">
+          <label for="userLocation"><i class="fa-solid fa-house"></i> Your location</label>
+          <input
+            type="text"
+            id="userLocation"
+            class="totoro-input"
+            placeholder="e.g., House No, Street, City"
+            aria-label="Enter your address"
+          />
+          <!-- Hub note -->
+          <p class="location-hub-note">
+            <i class="fa-solid fa-location-dot"></i> Our service hub is in <strong>H12, Islamabad</strong> - we serve the whole city.
+          </p>
+        </div>
+
+        <!-- Customer details -->
+        <div class="customer-details">
+          <div class="customer-details-heading">
+            <span><i class="fa-solid fa-address-card"></i></span> Your details
+          </div>
+          <div class="customer-grid">
+            <div class="form-group">
+              <label for="customerName">Your name</label>
+              <input
+                type="text"
+                id="customerName"
+                class="totoro-input"
+                placeholder="Ali, Sara, Hamza..."
+                aria-label="Your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="customerPhone">Phone <small>(optional)</small></label>
+              <input
+                type="tel"
+                id="customerPhone"
+                class="totoro-input"
+                placeholder="e.g., 0300-1234567"
+                aria-label="Your phone number"
+              />
+            </div>
+            <div class="form-group full-width">
+              <!--
+                BOOKING DATE & TIME
+                • min attribute is set dynamically by script.js to the current
+                  local date-time (so past times cannot be selected in the picker).
+                • NO max attribute – the user may scroll to 2027, but script.js
+                  will validate and reject any date beyond today + 30 days.
+              -->
+              <label for="bookingDateTime"><i class="fa-regular fa-calendar-days"></i> Preferred date &amp; time <small>(next 30 days only)</small></label>
+              <input
+                type="datetime-local"
+                id="bookingDateTime"
+                class="totoro-input"
+                aria-label="Select booking date and time"
+              />
+              <p class="date-hint" id="dateHint"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 2 – Providers List
+           script.js loads provider cards dynamically
+           ========================================================= -->
+      <section class="card providers-card" aria-labelledby="providersHeading">
+        <div class="card-header">
+          <span class="card-icon"><i class="fa-solid fa-broom"></i></span>
+          <div>
+            <h2 id="providersHeading">Available helpers</h2>
+            <p class="provider-count-line">
+              <span id="availabilityCount">0</span> totoro friends ready
+            </p>
+          </div>
+        </div>
+
+        <!-- Search bar -->
+        <div class="search-wrapper">
+          <input
+            type="text"
+            id="providerSearch"
+            class="totoro-input search-input"
+            placeholder="Search by name or skill..."
+            aria-label="Search providers"
+          />
+        </div>
+
+        <!-- Providers grid — script.js populates this -->
+        <div id="providersList" class="providers-grid" role="list" aria-live="polite" aria-label="Providers list">
+          <div class="empty-message"><i class="fa-regular fa-compass"></i> Select a city &amp; service first</div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 3 – Booking Actions, Status, Summary, Tracker
+           ========================================================= -->
+      <section class="card booking-card" aria-labelledby="bookingHeading">
+        <div class="card-header">
+          <span class="card-icon"><i class="fa-regular fa-clipboard"></i></span>
+          <h2 id="bookingHeading">Book your helper</h2>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="btn-row">
+          <button id="bookBtn" class="totoro-btn primary" disabled aria-label="Confirm booking">
+            <i class="fa-solid fa-star"></i> Book now
+          </button>
+          <button id="cancelLastBookingBtn" class="totoro-btn secondary" disabled aria-label="Cancel last booking">
+            <i class="fa-solid fa-xmark"></i> Cancel last booking
+          </button>
+        </div>
+
+        <!-- Status message — script.js updates this -->
+        <div id="bookingStatus" class="status-message" role="status" aria-live="polite">
+          <i class="fa-regular fa-hourglass-half"></i> Waiting for your selection...
+        </div>
+
+        <div class="status-processing hidden" id="processingBanner" aria-live="polite">
+          <div class="spinner"></div>
+          <div class="status-text">Checking availability... please wait</div>
+        </div>
+
+        <div class="status-confirmed hidden" id="confirmedBanner" aria-live="polite">
+          <div class="check-icon">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#F4F0DD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="confirmed-text">Booking confirmed!</div>
+            <div class="confirmed-sub">Your provider is scheduled and will appear in the tracker.</div>
+          </div>
+        </div>
+
+        <!-- Booking summary (hidden until booked) -->
+        <div id="bookingSummary" class="booking-summary hidden" aria-live="polite">
+          <h3><i class="fa-regular fa-file-lines"></i> Booking summary</h3>
+          <div id="summaryDetails"></div>
+        </div>
+
+        <!-- Simulated live tracker (hidden until booked) -->
+        <div id="serviceTracker" class="tracker-card hidden" aria-live="polite">
+          <h3><i class="fa-solid fa-truck-fast"></i> Live service tracker</h3>
+
+          <div class="tracker-steps">
+            <div id="stepConfirm"  class="tracker-step" data-label="Confirmed">
+              <span class="step-icon"><i class="fa-regular fa-circle-check"></i></span>
+              <span class="step-label">Confirmed</span>
+            </div>
+            <div class="step-connector"></div>
+            <div id="stepLeave"   class="tracker-step" data-label="Departed">
+              <span class="step-icon"><i class="fa-solid fa-door-open"></i></span>
+              <span class="step-label">Departed</span>
+            </div>
+            <div class="step-connector"></div>
+            <div id="stepEnroute" class="tracker-step" data-label="En route">
+              <span class="step-icon"><i class="fa-solid fa-route"></i></span>
+              <span class="step-label">En route</span>
+            </div>
+            <div class="step-connector"></div>
+            <div id="stepArrive"  class="tracker-step" data-label="Arrived">
+              <span class="step-icon"><i class="fa-solid fa-house"></i></span>
+              <span class="step-label">Arrived</span>
+            </div>
+            <div class="step-connector"></div>
+            <div id="stepComplete" class="tracker-step" data-label="Done">
+              <span class="step-icon"><i class="fa-solid fa-flag-checkered"></i></span>
+              <span class="step-label">Done!</span>
+            </div>
+          </div>
+
+          <div id="etaDisplay" class="eta-display"><i class="fa-regular fa-clock"></i> ETA: calculating...</div>
+
+          <div class="progress-bar-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bar-track">
+              <div id="progressBarFill" class="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /app-container -->
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <i class="fa-solid fa-leaf"></i> Totoro Taskers - dynamic booking experience powered by HTML, CSS, JavaScript, Fetch API, Promises, and async/await
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
